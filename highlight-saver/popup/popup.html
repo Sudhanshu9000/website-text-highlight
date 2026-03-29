@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Highlight Saver</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hs-header">
+      <div class="hs-header__left">
+        <svg class="hs-logo" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="5" width="16" height="2.5" rx="1.25" fill="#6c63ff"/>
+          <rect x="2" y="9" width="12" height="2.5" rx="1.25" fill="#6c63ff" opacity=".55"/>
+          <rect x="2" y="13" width="9" height="2.5" rx="1.25" fill="#6c63ff" opacity=".3"/>
+        </svg>
+        <span class="hs-header__title">Highlight Saver</span>
+      </div>
+      <button class="hs-icon-btn" id="settingsToggle" title="API Key Settings" aria-label="Toggle API key settings">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="hs-settings" id="settingsPanel" hidden>
+      <p class="hs-settings__label">OpenAI API Key</p>
+      <div class="hs-settings__row">
+        <input
+          type="password"
+          id="apiKeyInput"
+          class="hs-input"
+          placeholder="sk-..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="hs-btn hs-btn--primary" id="saveApiKey">Save</button>
+      </div>
+      <p class="hs-settings__hint">Used only for Summarize. Never sent elsewhere.</p>
+    </div>
+
+    <main class="hs-main" id="highlightsList">
+      <!-- Cards rendered by popup.js -->
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
